@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { Nav } from "./components/Nav";
 import { ExperienceTabs } from "./components/ExperienceTabs";
 import { ContactForm } from "./components/ContactForm";
 import { Icon } from "./components/icons";
+import { CardSpotlight, CountUp, Typewriter } from "./components/Effects";
+import { NetworkBackground } from "./components/NetworkBackground";
 import {
   about,
   certifications,
@@ -10,6 +13,8 @@ import {
   education,
   experience,
   focusAreas,
+  heroPhrases,
+  labs,
   languages,
   profile,
   projects,
@@ -28,8 +33,8 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="mx-auto max-w-6xl px-6 py-24 sm:py-28">
-      <div className="reveal mb-12 flex items-center gap-4">
+    <section id={id} className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+      <div className="reveal mb-8 flex items-center gap-4">
         <span className="font-mono text-sm text-accent">{index}</span>
         <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
         <span className="h-px flex-1 bg-gradient-to-r from-line to-transparent" />
@@ -70,28 +75,40 @@ export default function Home() {
   return (
     <>
       <Nav />
+      <NetworkBackground />
+      <CardSpotlight />
+      <div
+        aria-hidden
+        className="scroll-progress fixed inset-x-0 top-0 z-[60] h-0.5 bg-gradient-to-r from-accent to-accent-2"
+      />
 
       <main id="top" className="relative overflow-x-clip">
         <div aria-hidden className="bg-aurora pointer-events-none absolute inset-x-0 top-0 h-[60rem]" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[60rem] overflow-hidden">
+          <div className="blob absolute top-24 right-[8%] size-[28rem] rounded-full bg-accent-2/15 blur-[110px]" />
+          <div className="blob-slow absolute top-72 left-[4%] size-[24rem] rounded-full bg-accent/10 blur-[110px]" />
+        </div>
         <div aria-hidden className="bg-grid pointer-events-none absolute inset-x-0 top-0 h-[48rem]" />
 
         {/* Hero */}
-        <section className="relative mx-auto flex min-h-svh max-w-6xl flex-col justify-center px-6 pt-24 pb-16">
+        <section className="relative mx-auto flex min-h-svh max-w-6xl flex-col justify-center px-6 pt-24 pb-6">
           <div className="grid items-center gap-12 lg:grid-cols-[1.4fr_1fr]">
-            <div className="fade-up">
+            <div className="stagger">
               <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-3 py-1 text-xs text-muted">
                 <span className="size-2 animate-pulse rounded-full bg-emerald-400" />
                 Open to new opportunities
               </span>
               <p className="mt-6 font-mono text-accent">Hi, my name is</p>
               <h1 className="mt-3 text-5xl font-bold tracking-tight sm:text-7xl">{profile.name}</h1>
-              <p className="text-gradient mt-3 text-2xl font-semibold sm:text-4xl">{profile.role}</p>
+              <p className="text-gradient mt-3 min-h-[2.5em] text-2xl font-semibold sm:min-h-[1.3em] sm:text-4xl">
+                <Typewriter phrases={heroPhrases} />
+              </p>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{profile.tagline}</p>
 
               <div className="mt-9 flex flex-wrap gap-3">
                 <a
                   href="#experience"
-                  className="rounded-xl bg-gradient-to-r from-accent to-accent-2 px-6 py-3 font-medium text-bg shadow-lg shadow-accent/10 transition hover:opacity-90"
+                  className="btn-shimmer rounded-xl bg-gradient-to-r from-accent to-accent-2 px-6 py-3 font-medium text-bg shadow-lg shadow-accent/20 transition hover:-translate-y-0.5 hover:shadow-accent/40"
                 >
                   View My Experience
                 </a>
@@ -121,39 +138,50 @@ export default function Home() {
 
             {/* Profile card */}
             <div className="fade-up [animation-delay:150ms]">
-              <div className="card relative overflow-hidden p-6">
+              <div className="card bob relative overflow-hidden p-6">
                 <div className="absolute -top-20 -right-20 size-56 rounded-full bg-accent-2/20 blur-3xl" />
-                <div className="relative flex items-center gap-4">
-                  <div className="grid size-16 place-items-center rounded-2xl bg-gradient-to-br from-accent to-accent-2 text-2xl font-bold text-bg">
-                    CC
-                  </div>
-                  <div>
-                    <p className="font-semibold">{profile.name}</p>
-                    <p className="text-sm text-muted">Phnom Penh, Cambodia</p>
+                <div className="spin-border relative rounded-2xl p-[2px]">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-[calc(1rem-2px)] bg-white">
+                    <Image
+                      src="/profile.jpg"
+                      alt={`Portrait of ${profile.name}`}
+                      fill
+                      preload
+                      sizes="(min-width: 1024px) 380px, 90vw"
+                      className="object-cover object-top"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bg/90 via-bg/50 to-transparent p-4 pt-16">
+                      <p className="font-semibold text-white">{profile.name}</p>
+                      <p className="text-sm text-white/75">Phnom Penh, Cambodia</p>
+                    </div>
                   </div>
                 </div>
                 <dl className="relative mt-6 space-y-3 border-t border-line pt-5 text-sm">
                   <div className="flex justify-between gap-4">
                     <dt className="text-muted">Currently</dt>
-                    <dd className="text-right">ABA Bank</dd>
+                    <dd className="text-right">Wing Bank (Cambodia) Plc</dd>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <dt className="text-muted">Studying</dt>
-                    <dd className="text-right">M.Sc. Computer Science</dd>
+                    <dt className="text-muted">Education</dt>
+                    <dd className="text-right">Master&apos;s, Computer Science</dd>
                   </div>
                   <div className="flex justify-between gap-4">
                     <dt className="text-muted">Focus</dt>
-                    <dd className="text-right">Asset Mgmt · Security</dd>
+                    <dd className="text-right">App Support · Security</dd>
                   </div>
                 </dl>
                 <div className="relative mt-6 grid grid-cols-3 gap-2 text-center">
-                  {[
-                    [`${certifications.length}`, "Certificates"],
-                    [`${experience.length}`, "Companies"],
-                    ["2023", "At ABA since"],
-                  ].map(([n, l]) => (
+                  {(
+                    [
+                      [certifications.length, 0, "Certificates"],
+                      [experience.length, 0, "Companies"],
+                      [2021, 2000, "In IT since"],
+                    ] as const
+                  ).map(([n, from, l]) => (
                     <div key={l} className="rounded-xl bg-white/[0.03] px-2 py-3">
-                      <p className="text-xl font-semibold text-accent">{n}</p>
+                      <p className="text-xl font-semibold text-accent">
+                        <CountUp to={n} from={from} />
+                      </p>
                       <p className="mt-0.5 text-[11px] text-muted">{l}</p>
                     </div>
                   ))}
@@ -164,7 +192,7 @@ export default function Home() {
 
           <a
             href="#about"
-            className="mx-auto mt-16 flex flex-col items-center gap-2 text-xs text-muted transition hover:text-ink"
+            className="mx-auto mt-10 flex flex-col items-center gap-2 text-xs text-muted transition hover:text-ink"
           >
             Scroll down
             <span className="flex h-8 w-5 justify-center rounded-full border border-line pt-1.5">
@@ -186,7 +214,7 @@ export default function Home() {
                 const I = Icon[f.icon];
                 return (
                   <div key={f.title} className="card card-hover reveal p-5">
-                    <span className="grid size-10 place-items-center rounded-xl bg-accent/10 text-accent">
+                    <span className="icon-pop grid size-10 place-items-center rounded-xl bg-accent/10 text-accent">
                       <I />
                     </span>
                     <h3 className="mt-4 font-semibold">{f.title}</h3>
@@ -204,7 +232,7 @@ export default function Home() {
             {education.map((e) => (
               <div key={e.degree} className="card card-hover reveal p-6">
                 <div className="flex items-start justify-between gap-4">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-2/10 text-accent-2">
+                  <span className="icon-pop grid size-11 shrink-0 place-items-center rounded-xl bg-accent-2/10 text-accent-2">
                     <Icon.cap />
                   </span>
                   <StatusBadge status={e.status} />
@@ -217,24 +245,35 @@ export default function Home() {
             ))}
           </div>
 
-          <h3 className="reveal mt-14 mb-5 flex items-center gap-2 text-lg font-semibold">
+          <h3 className="reveal mt-10 mb-5 flex items-center gap-2 text-lg font-semibold">
             <Icon.book className="text-accent" /> Courses
           </h3>
           <div className="grid gap-4 md:grid-cols-2">
             {courses.map((c) => (
-              <div key={c.school} className="card card-hover reveal flex items-center justify-between gap-4 p-5">
-                <div>
-                  <p className="text-xs tracking-wide text-muted uppercase">Development Course</p>
-                  <h4 className="mt-1 font-semibold">{c.name}</h4>
-                  <p className="text-sm text-accent">{c.school}</p>
-                  <p className="mt-2 font-mono text-xs text-muted">{c.period}</p>
+              <div key={c.school} className="card card-hover reveal p-5">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-xs tracking-wide text-muted uppercase">Development Course</p>
+                    <h4 className="mt-1 font-semibold">{c.name}</h4>
+                    <p className="text-sm text-accent">{c.school}</p>
+                    <p className="mt-2 font-mono text-xs text-muted">{c.period}</p>
+                  </div>
+                  <StatusBadge status={c.status} />
                 </div>
-                <StatusBadge status={c.status} />
+                {c.topics.length > 0 && (
+                  <div className="mt-4 flex flex-wrap gap-1.5 border-t border-line pt-4">
+                    {c.topics.map((t) => (
+                      <span key={t} className="rounded-md bg-white/[0.04] px-2 py-1 text-xs text-muted">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>
 
-          <h3 className="reveal mt-14 mb-5 flex items-center gap-2 text-lg font-semibold">
+          <h3 className="reveal mt-10 mb-5 flex items-center gap-2 text-lg font-semibold">
             <Icon.award className="text-accent" /> Certifications
           </h3>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -263,7 +302,7 @@ export default function Home() {
             {skillGroups.map((g) => (
               <div key={g.title} className="card reveal p-6">
                 <h3 className="font-semibold">{g.title}</h3>
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="chips mt-4 flex flex-wrap gap-2">
                   {g.items.map((s) => (
                     <span
                       key={s}
@@ -286,7 +325,7 @@ export default function Home() {
                     </div>
                     <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/[0.05]">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-accent to-accent-2"
+                        className="bar-fill h-full rounded-full bg-gradient-to-r from-accent to-accent-2"
                         style={{ width: `${l.value}%` }}
                       />
                     </div>
@@ -345,6 +384,22 @@ export default function Home() {
                 </div>
               </article>
             ))}
+          </div>
+
+          <h3 className="reveal mt-10 mb-5 text-lg font-semibold">Hands-on Labs</h3>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {labs.map((l) => {
+              const I = Icon[l.icon];
+              return (
+                <div key={l.title} className="card card-hover reveal p-5">
+                  <span className="icon-pop grid size-10 place-items-center rounded-xl bg-accent-2/10 text-accent-2">
+                    <I />
+                  </span>
+                  <h4 className="mt-4 font-semibold">{l.title}</h4>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{l.text}</p>
+                </div>
+              );
+            })}
           </div>
         </Section>
 

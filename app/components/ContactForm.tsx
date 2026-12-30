@@ -41,9 +41,9 @@ export function ContactForm({ email }: { email: string }) {
       </label>
       <button
         type="submit"
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent to-accent-2 px-5 py-3 font-medium text-bg transition hover:opacity-90"
+        className="btn-shimmer group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent to-accent-2 px-5 py-3 font-medium text-bg shadow-lg shadow-accent/20 transition hover:shadow-accent/40"
       >
-        <Icon.send width={18} height={18} /> Send Message
+        <Icon.send width={18} height={18} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" /> Send Message
       </button>
       {sent && <p className="text-center text-sm text-muted">Your email app should open with the message ready to send.</p>}
     </form>

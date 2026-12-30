@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CHORY Chanrady — IT Asset Management QA Supervisor",
+  title: "CHORY Chanrady — Senior Application Support Engineer",
   description:
-    "Portfolio of CHORY Chanrady, an IT professional specializing in asset management, cybersecurity, and system administration in Phnom Penh, Cambodia.",
+    "Portfolio of CHORY Chanrady, a banking IT professional in application support, IT asset management, cybersecurity, and system administration in Phnom Penh, Cambodia.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

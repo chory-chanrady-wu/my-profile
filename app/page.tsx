@@ -68,10 +68,13 @@ function StatusBadge({ status }: { status: string }) {
 
 export default function Home() {
   const socials = [
-    profile.github && { href: profile.github, label: "GitHub", icon: Icon.github },
-    profile.linkedin && { href: profile.linkedin, label: "LinkedIn", icon: Icon.linkedin },
-    { href: `mailto:${profile.email}`, label: "Email", icon: Icon.mail },
-  ].filter(Boolean) as { href: string; label: string; icon: (p: object) => ReactNode }[];
+    // tone: brand-coloured icon, tinted tile, and a solid fill on hover.
+    profile.github && { href: profile.github, label: "GitHub", icon: Icon.github, tone: "text-white border-white/25 bg-white/10 hover:bg-white hover:text-black" },
+    profile.linkedin && { href: profile.linkedin, label: "LinkedIn", icon: Icon.linkedin, tone: "text-[#0A66C2] border-[#0A66C2]/40 bg-[#0A66C2]/10 hover:bg-[#0A66C2] hover:text-white" },
+    { href: `mailto:${profile.email}`, label: "Email", icon: Icon.mail, tone: "text-[#EA4335] border-[#EA4335]/40 bg-[#EA4335]/10 hover:bg-[#EA4335] hover:text-white" },
+    { href: `https://t.me/${profile.telegram}`, label: "Telegram", icon: Icon.telegram, tone: "text-[#26A5E4] border-[#26A5E4]/40 bg-[#26A5E4]/10 hover:bg-[#26A5E4] hover:text-white" },
+    { href: `tel:${profile.phone.replace(/\s/g, "")}`, label: "Phone", icon: Icon.phone, tone: "text-[#22C55E] border-[#22C55E]/40 bg-[#22C55E]/10 hover:bg-[#22C55E] hover:text-white" },
+  ].filter(Boolean) as { href: string; label: string; icon: (p: object) => ReactNode; tone: string }[];
 
   // logo: white brand logo in public/icons/; tone: the brand-coloured tile behind it.
   const contacts = [
@@ -137,14 +140,14 @@ export default function Home() {
               </div>
 
               <div className="mt-8 flex gap-2">
-                {socials.map(({ href, label, icon: I }) => (
+                {socials.map(({ href, label, icon: I, tone }) => (
                   <a
                     key={label}
                     href={href}
                     aria-label={label}
                     target={href.startsWith("http") ? "_blank" : undefined}
                     rel="noreferrer"
-                    className="grid size-11 place-items-center rounded-xl border border-line text-muted transition hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent"
+                    className={`grid size-11 place-items-center rounded-xl border transition hover:-translate-y-0.5 ${tone}`}
                   >
                     <I />
                   </a>

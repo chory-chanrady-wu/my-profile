@@ -1,69 +1,408 @@
-import Image from "next/image";
+import type { ReactNode } from "react";
+import { Nav } from "./components/Nav";
+import { ExperienceTabs } from "./components/ExperienceTabs";
+import { ContactForm } from "./components/ContactForm";
+import { Icon } from "./components/icons";
+import {
+  about,
+  certifications,
+  courses,
+  education,
+  experience,
+  focusAreas,
+  languages,
+  profile,
+  projects,
+  skillGroups,
+} from "./data";
+
+function Section({
+  id,
+  index,
+  title,
+  children,
+}: {
+  id: string;
+  index: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} className="mx-auto max-w-6xl px-6 py-24 sm:py-28">
+      <div className="reveal mb-12 flex items-center gap-4">
+        <span className="font-mono text-sm text-accent">{index}</span>
+        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+        <span className="h-px flex-1 bg-gradient-to-r from-line to-transparent" />
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function StatusBadge({ status }: { status: string }) {
+  const live = status === "In Progress";
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${
+        live ? "bg-amber-400/10 text-amber-300" : "bg-accent/10 text-accent"
+      }`}
+    >
+      <span className={`size-1.5 rounded-full ${live ? "animate-pulse bg-amber-300" : "bg-accent"}`} />
+      {status}
+    </span>
+  );
+}
 
 export default function Home() {
+  const socials = [
+    profile.github && { href: profile.github, label: "GitHub", icon: Icon.github },
+    profile.linkedin && { href: profile.linkedin, label: "LinkedIn", icon: Icon.linkedin },
+    { href: `mailto:${profile.email}`, label: "Email", icon: Icon.mail },
+  ].filter(Boolean) as { href: string; label: string; icon: (p: object) => ReactNode }[];
+
+  const contacts = [
+    { icon: Icon.mail, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
+    { icon: Icon.phone, label: "Phone", value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}` },
+    { icon: Icon.send, label: "Telegram", value: `@${profile.telegram}`, href: `https://t.me/${profile.telegram}` },
+    { icon: Icon.pin, label: "Location", value: profile.location.join(", "), href: "" },
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <Nav />
+
+      <main id="top" className="relative overflow-x-clip">
+        <div aria-hidden className="bg-aurora pointer-events-none absolute inset-x-0 top-0 h-[60rem]" />
+        <div aria-hidden className="bg-grid pointer-events-none absolute inset-x-0 top-0 h-[48rem]" />
+
+        {/* Hero */}
+        <section className="relative mx-auto flex min-h-svh max-w-6xl flex-col justify-center px-6 pt-24 pb-16">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.4fr_1fr]">
+            <div className="fade-up">
+              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-3 py-1 text-xs text-muted">
+                <span className="size-2 animate-pulse rounded-full bg-emerald-400" />
+                Open to new opportunities
+              </span>
+              <p className="mt-6 font-mono text-accent">Hi, my name is</p>
+              <h1 className="mt-3 text-5xl font-bold tracking-tight sm:text-7xl">{profile.name}</h1>
+              <p className="text-gradient mt-3 text-2xl font-semibold sm:text-4xl">{profile.role}</p>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{profile.tagline}</p>
+
+              <div className="mt-9 flex flex-wrap gap-3">
+                <a
+                  href="#experience"
+                  className="rounded-xl bg-gradient-to-r from-accent to-accent-2 px-6 py-3 font-medium text-bg shadow-lg shadow-accent/10 transition hover:opacity-90"
+                >
+                  View My Experience
+                </a>
+                <a
+                  href="#contact"
+                  className="rounded-xl border border-line bg-white/[0.03] px-6 py-3 font-medium transition hover:border-accent/50"
+                >
+                  Get In Touch
+                </a>
+              </div>
+
+              <div className="mt-8 flex gap-2">
+                {socials.map(({ href, label, icon: I }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    target={href.startsWith("http") ? "_blank" : undefined}
+                    rel="noreferrer"
+                    className="grid size-11 place-items-center rounded-xl border border-line text-muted transition hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent"
+                  >
+                    <I />
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Profile card */}
+            <div className="fade-up [animation-delay:150ms]">
+              <div className="card relative overflow-hidden p-6">
+                <div className="absolute -top-20 -right-20 size-56 rounded-full bg-accent-2/20 blur-3xl" />
+                <div className="relative flex items-center gap-4">
+                  <div className="grid size-16 place-items-center rounded-2xl bg-gradient-to-br from-accent to-accent-2 text-2xl font-bold text-bg">
+                    CC
+                  </div>
+                  <div>
+                    <p className="font-semibold">{profile.name}</p>
+                    <p className="text-sm text-muted">Phnom Penh, Cambodia</p>
+                  </div>
+                </div>
+                <dl className="relative mt-6 space-y-3 border-t border-line pt-5 text-sm">
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-muted">Currently</dt>
+                    <dd className="text-right">ABA Bank</dd>
+                  </div>
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-muted">Studying</dt>
+                    <dd className="text-right">M.Sc. Computer Science</dd>
+                  </div>
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-muted">Focus</dt>
+                    <dd className="text-right">Asset Mgmt · Security</dd>
+                  </div>
+                </dl>
+                <div className="relative mt-6 grid grid-cols-3 gap-2 text-center">
+                  {[
+                    [`${certifications.length}`, "Certificates"],
+                    [`${experience.length}`, "Companies"],
+                    ["2023", "At ABA since"],
+                  ].map(([n, l]) => (
+                    <div key={l} className="rounded-xl bg-white/[0.03] px-2 py-3">
+                      <p className="text-xl font-semibold text-accent">{n}</p>
+                      <p className="mt-0.5 text-[11px] text-muted">{l}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a
+            href="#about"
+            className="mx-auto mt-16 flex flex-col items-center gap-2 text-xs text-muted transition hover:text-ink"
+          >
+            Scroll down
+            <span className="flex h-8 w-5 justify-center rounded-full border border-line pt-1.5">
+              <span className="h-1.5 w-1 animate-bounce rounded-full bg-accent" />
+            </span>
+          </a>
+        </section>
+
+        {/* About */}
+        <Section id="about" index="01" title="About Me">
+          <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr]">
+            <div className="reveal space-y-5 text-lg leading-relaxed text-muted">
+              {about.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {focusAreas.map((f) => {
+                const I = Icon[f.icon];
+                return (
+                  <div key={f.title} className="card card-hover reveal p-5">
+                    <span className="grid size-10 place-items-center rounded-xl bg-accent/10 text-accent">
+                      <I />
+                    </span>
+                    <h3 className="mt-4 font-semibold">{f.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted">{f.text}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </Section>
+
+        {/* Education */}
+        <Section id="education" index="02" title="Education">
+          <div className="grid gap-4 md:grid-cols-2">
+            {education.map((e) => (
+              <div key={e.degree} className="card card-hover reveal p-6">
+                <div className="flex items-start justify-between gap-4">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-2/10 text-accent-2">
+                    <Icon.cap />
+                  </span>
+                  <StatusBadge status={e.status} />
+                </div>
+                <h3 className="mt-5 text-lg font-semibold">{e.degree}</h3>
+                <p className="mt-1 text-accent">{e.school}</p>
+                <p className="mt-3 text-sm text-muted">Major: {e.major}</p>
+                <p className="mt-1 font-mono text-xs text-muted">{e.period}</p>
+              </div>
+            ))}
+          </div>
+
+          <h3 className="reveal mt-14 mb-5 flex items-center gap-2 text-lg font-semibold">
+            <Icon.book className="text-accent" /> Courses
+          </h3>
+          <div className="grid gap-4 md:grid-cols-2">
+            {courses.map((c) => (
+              <div key={c.school} className="card card-hover reveal flex items-center justify-between gap-4 p-5">
+                <div>
+                  <p className="text-xs tracking-wide text-muted uppercase">Development Course</p>
+                  <h4 className="mt-1 font-semibold">{c.name}</h4>
+                  <p className="text-sm text-accent">{c.school}</p>
+                  <p className="mt-2 font-mono text-xs text-muted">{c.period}</p>
+                </div>
+                <StatusBadge status={c.status} />
+              </div>
+            ))}
+          </div>
+
+          <h3 className="reveal mt-14 mb-5 flex items-center gap-2 text-lg font-semibold">
+            <Icon.award className="text-accent" /> Certifications
+          </h3>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {certifications.map((c) => (
+              <div key={c.name} className="card card-hover reveal flex flex-col p-5">
+                <p className="font-medium leading-snug">{c.name}</p>
+                <div className="mt-auto flex items-center justify-between gap-2 pt-4 text-sm">
+                  <span className="text-accent-2">{c.issuer}</span>
+                  <span className="font-mono text-xs text-muted">{c.date}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        {/* Experience */}
+        <Section id="experience" index="03" title="Work Experience">
+          <div className="reveal">
+            <ExperienceTabs jobs={experience} />
+          </div>
+        </Section>
+
+        {/* Skills */}
+        <Section id="skills" index="04" title="Skills & Expertise">
+          <div className="grid gap-4 md:grid-cols-2">
+            {skillGroups.map((g) => (
+              <div key={g.title} className="card reveal p-6">
+                <h3 className="font-semibold">{g.title}</h3>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {g.items.map((s) => (
+                    <span
+                      key={s}
+                      className="rounded-lg border border-line bg-white/[0.02] px-3 py-1.5 text-sm text-muted transition hover:border-accent/50 hover:text-ink"
+                    >
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+            <div className="card reveal p-6 md:col-span-2">
+              <h3 className="font-semibold">Languages</h3>
+              <div className="mt-5 grid gap-6 sm:grid-cols-2">
+                {languages.map((l) => (
+                  <div key={l.name}>
+                    <div className="flex justify-between text-sm">
+                      <span>{l.name}</span>
+                      <span className="text-muted">{l.level}</span>
+                    </div>
+                    <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/[0.05]">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-accent to-accent-2"
+                        style={{ width: `${l.value}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Section>
+
+        {/* Projects */}
+        <Section id="projects" index="05" title="Projects">
+          <div className="grid gap-6 md:grid-cols-2">
+            {projects.map((p) => (
+              <article key={p.title} className="card card-hover reveal overflow-hidden">
+                <div className="relative h-44 overflow-hidden border-b border-line bg-gradient-to-br from-accent/15 via-bg to-accent-2/20">
+                  <div className="bg-grid absolute inset-0" />
+                  <div className="absolute inset-x-8 top-8 bottom-0 rounded-t-xl border border-line bg-surface/90 p-3 shadow-2xl">
+                    <div className="flex gap-1.5">
+                      <span className="size-2.5 rounded-full bg-red-400/70" />
+                      <span className="size-2.5 rounded-full bg-amber-400/70" />
+                      <span className="size-2.5 rounded-full bg-emerald-400/70" />
+                    </div>
+                    <div className="mt-4 grid grid-cols-4 gap-2">
+                      {Array.from({ length: 4 }).map((_, k) => (
+                        <div key={k} className="h-14 rounded-md bg-white/[0.05]" />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold">{p.title}</h3>
+                  <p className="mt-2 leading-relaxed text-muted">{p.description}</p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {p.tech.map((t) => (
+                      <span key={t} className="rounded-full bg-accent/10 px-3 py-1 font-mono text-xs text-accent">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="mt-6 flex items-center justify-between border-t border-line pt-4 text-sm">
+                    <span className="text-muted">
+                      Hosting: <span className="text-ink">{p.hosting}</span>
+                    </span>
+                    {p.url && (
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
+                      >
+                        View Project <Icon.arrow width={16} height={16} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Section>
+
+        {/* Contact */}
+        <Section id="contact" index="06" title="Get In Touch">
+          <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr]">
+            <div className="reveal">
+              <p className="text-lg leading-relaxed text-muted">
+                I&apos;m open to new opportunities and collaborations. Feel free to reach out if you&apos;d like
+                to connect!
+              </p>
+              <ul className="mt-8 space-y-3">
+                {contacts.map(({ icon: I, label, value, href }) => {
+                  const inner = (
+                    <>
+                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
+                        <I />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-xs text-muted">{label}</span>
+                        <span className="block break-words">{value}</span>
+                      </span>
+                    </>
+                  );
+                  return (
+                    <li key={label}>
+                      {href ? (
+                        <a
+                          href={href}
+                          target={href.startsWith("http") ? "_blank" : undefined}
+                          rel="noreferrer"
+                          className="card card-hover flex items-center gap-4 p-4"
+                        >
+                          {inner}
+                        </a>
+                      ) : (
+                        <div className="card flex items-center gap-4 p-4">{inner}</div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+            <div className="reveal">
+              <ContactForm email={profile.email} />
+            </div>
+          </div>
+        </Section>
+      </main>
+
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-8 text-sm text-muted sm:flex-row">
+          <p>© 2026 {profile.name}. All rights reserved.</p>
+          <p>
+            Built with Next.js &amp; Tailwind CSS <span className="text-red-400">❤</span>
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </footer>
+    </>
   );
 }

@@ -14,6 +14,12 @@
 
 html {
   scroll-behavior: smooth;
+}
+/* Lenis does its own smoothing; native smooth scroll would fight it. */
+html.lenis {
+  scroll-behavior: auto;
+}
+html {
   scroll-padding-top: 5rem;
   color-scheme: dark;
 }
@@ -84,10 +90,17 @@ body {
     }
   }
 }
+/* Sections slide in from alternating sides; --rx is set per section. */
+.from-left {
+  --rx: -64px;
+}
+.from-right {
+  --rx: 64px;
+}
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translate(var(--rx, 0), 24px);
   }
   to {
     opacity: 1;
@@ -232,19 +245,34 @@ body {
     transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
   }
 
-  /* Skill chips pop in one by one when scrolled into view */
+  /* Language bars fill when scrolled into view */
   @supports (animation-timeline: view()) {
-    .chips > * {
-      animation: pop linear both;
-      animation-timeline: view();
-      animation-range: entry 10% entry 60%;
-    }
     .bar-fill {
       transform-origin: left;
       animation: grow-x linear both;
       animation-timeline: view();
       animation-range: entry 20% cover 45%;
     }
+  }
+
+  /* Course topic tiles: pop in one by one, then their logos float gently */
+  .topic-grid .topic {
+    opacity: 0;
+  }
+  .topic-grid.is-visible .topic {
+    animation: pop 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+    animation-delay: calc(var(--i) * 70ms);
+  }
+  .topic-grid.is-visible .topic-icon {
+    animation: bob 4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -330ms);
+  }
+  .topic-icon {
+    transition: scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), rotate 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .topic:hover .topic-icon {
+    scale: 1.18;
+    rotate: -6deg;
   }
 
   /* Reading progress bar at the top of the page */
@@ -255,5 +283,25 @@ body {
       animation: grow-x linear both;
       animation-timeline: scroll(root);
     }
+  }
+}
+
+/* Waving hand next to the name: waves every few seconds and on hover */
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+.wave {
+  transform-origin: 70% 70%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wave {
+    animation: wave 2.5s ease-in-out 1s infinite;
+  }
+  a:hover > .wave {
+    animation-duration: 1s;
   }
 }

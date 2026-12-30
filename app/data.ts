@@ -69,6 +69,12 @@ export const education = [
   },
 ];
 
+import type { IconName } from "./components/icons";
+
+// logos: files in public/icons/ (without .svg). glyph: a built-in icon when there's no logo.
+// stack: show the logos one above the other (for a wide wordmark next to a square logo).
+export type Topic = { name: string; logos?: string[]; glyph?: IconName; stack?: boolean };
+
 export const courses = [
   {
     name: "Full Stack Web Development",
@@ -76,26 +82,38 @@ export const courses = [
     period: "08 Oct 2025 – 24 Apr 2026",
     status: "Completed",
     topics: [
-      "HTML5",
-      "CSS3 & Advanced CSS",
-      "Bootstrap 5",
-      "JavaScript",
-      "HTTP / JSON / AJAX",
-      "React + Redux",
-      "Git + GitHub",
-      "Node.js & Express.js",
-      "SQL & PostgreSQL",
-      "RESTful API",
-      "E-commerce Website",
-      "Deployment",
-    ],
+      { name: "HTML5", logos: ["html5"] },
+      { name: "CSS3 & Advanced CSS", logos: ["css3"] },
+      { name: "Bootstrap 5", logos: ["bootstrap"] },
+      { name: "JavaScript", logos: ["javascript"] },
+      { name: "HTTP / JSON / AJAX", logos: ["json"] },
+      { name: "React + Redux", logos: ["react", "redux"] },
+      { name: "Git + GitHub", logos: ["git", "github"] },
+      { name: "Node.js & Express.js", logos: ["nodejs", "express"] },
+      { name: "SQL & PostgreSQL", logos: ["postgresql"] },
+      { name: "RESTful API", glyph: "api" },
+      { name: "E-commerce Website", glyph: "cart" },
+      { name: "Deployment", glyph: "rocket" },
+    ] as Topic[],
   },
   {
     name: "Full-Stack Development",
     school: "ADITI Academy",
     period: "06 Dec 2025 – 21 Mar 2026",
     status: "Completed",
-    topics: [] as string[],
+    topics: [
+      { name: "HTML / HTML5", logos: ["html5"] },
+      { name: "CSS3 & Advanced CSS", logos: ["css3"] },
+      { name: "React / Next.js", logos: ["react", "nextjs"] },
+      { name: "Java Spring Boot", logos: ["java", "spring"] },
+      { name: "RESTful API", glyph: "api" },
+      { name: "PostgreSQL", logos: ["postgresql"] },
+      { name: "Deployment & DevOps (Docker, CI/CD)", logos: ["docker"] },
+      { name: "AI Engineer", glyph: "sparkles" },
+      { name: "Project Management", glyph: "kanban" },
+      { name: "Agile & Scrum Methodology", glyph: "cycle" },
+      { name: "Build a Full-Stack Application", glyph: "layers" },
+    ] as Topic[],
   },
 ];
 
@@ -124,6 +142,9 @@ export type Job = {
   short: string;
   role: string;
   period: string;
+  // "YYYY-MM-DD" or "YYYY-MM" (a year alone shows no duration). No end = current job, counted live.
+  start: string;
+  end?: string;
   points: string[];
   tags: string[];
 };
@@ -134,6 +155,7 @@ export const experience: Job[] = [
     short: "Wing Bank",
     role: "Senior Application Support Engineer",
     period: "Jul 2026 – Present",
+    start: "2026-07-06",
     points: [
       "Provide L2 application support for critical banking systems, including payment platforms, collections systems, digital channels, and contact center solutions",
       "Analyse and resolve production incidents within SLA, including root cause analysis and permanent fixes",
@@ -151,6 +173,8 @@ export const experience: Job[] = [
     short: "ABA Bank",
     role: "IT Asset Management QA Supervisor",
     period: "Jan 2023 – Jun 2026",
+    start: "2023-01",
+    end: "2026-06-26",
     points: [
       "Maintained IT assets and ensured compliance with security standards across Production, Pre-Production, and UAT environments",
       "Managed VM server inventory and coordinated with ICT for vulnerability assessments",
@@ -170,6 +194,8 @@ export const experience: Job[] = [
     short: "Woori Bank",
     role: "IT Service Desk",
     period: "Jul 2022 – Jan 2023",
+    start: "2022-07",
+    end: "2023-01",
     points: [
       "Maintained computers and connectivity, set up new computers, and created new user accounts",
       "Worked with the cybersecurity team on alerts about unusual security-related activity",
@@ -184,7 +210,9 @@ export const experience: Job[] = [
     company: "Lucky Private Limited Co Ltd",
     short: "Lucky Private",
     role: "Confidential Admin",
-    period: "2021 – 2022",
+    period: "Jun 2021 – Jun 2022",
+    start: "2021-06",
+    end: "2022-06",
     points: [
       "Supported supermarket connectivity, computers, POS connectivity, and accounts for new staff",
       "Provided system support for the supermarket admin role in the inventory system",
@@ -197,28 +225,51 @@ export const experience: Job[] = [
   },
 ];
 
-export const skillGroups = [
+export const skillGroups: { title: string; items: Topic[] }[] = [
   {
     title: "Technical Skills",
     items: [
-      "Linux OS",
-      "Windows Server",
-      "Networking (CCNA)",
-      "Microsoft Troubleshooting",
-      "Database Management",
-      "Tenable",
-      "Kaspersky",
-      "CrowdStrike EDR",
+      { name: "Linux OS", logos: ["linux"] },
+      { name: "Windows Server", logos: ["windows11"] },
+      { name: "Networking (CCNA)", logos: ["cisco"] },
+      { name: "Microsoft Troubleshooting", logos: ["microsoft"] },
+      { name: "Database Management", logos: ["microsoftsqlserver", "oracle"], stack: true },
+      { name: "Tenable", glyph: "radar" },
+      { name: "Kaspersky", logos: ["kaspersky"] },
+      { name: "CrowdStrike EDR", glyph: "shield" },
     ],
   },
-  { title: "Programming", items: ["C++", ".NET", "Java", "HTML", "CSS", "JavaScript", "SQL"] },
+  {
+    title: "Programming",
+    items: [
+      { name: "C++", logos: ["cplusplus"] },
+      { name: ".NET", logos: ["dot-net"] },
+      { name: "Java", logos: ["java"] },
+      { name: "HTML", logos: ["html5"] },
+      { name: "CSS", logos: ["css3"] },
+      { name: "JavaScript", logos: ["javascript"] },
+      { name: "SQL", logos: ["azuresqldatabase"] },
+    ],
+  },
   {
     title: "Frameworks & Libraries",
-    items: ["React JS", "Bootstrap", "Spring Boot", "Node.js", "Express.js", "Next.js"],
+    items: [
+      { name: "React JS", logos: ["react"] },
+      { name: "Bootstrap", logos: ["bootstrap"] },
+      { name: "Spring Boot", logos: ["spring"] },
+      { name: "Node.js", logos: ["nodejs"] },
+      { name: "Express.js", logos: ["express"] },
+      { name: "Next.js", logos: ["nextjs"] },
+    ],
   },
   {
     title: "Soft Skills",
-    items: ["Supervisory Skills", "Train the Trainer", "Problem Solving", "Time Management"],
+    items: [
+      { name: "Supervisory Skills", glyph: "users" },
+      { name: "Train the Trainer", glyph: "presentation" },
+      { name: "Problem Solving", glyph: "bulb" },
+      { name: "Time Management", glyph: "clock" },
+    ],
   },
 ];
 

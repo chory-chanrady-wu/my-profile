@@ -27,7 +27,7 @@ export function NetworkBackground() {
     let raf = 0;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       w = window.innerWidth;
       h = window.innerHeight;
       canvas.width = w * dpr;
@@ -38,7 +38,7 @@ export function NetworkBackground() {
 
       // Density scales with screen area, capped for performance.
       // Keep existing nodes so mobile address-bar resizes don't reshuffle them.
-      const count = Math.min(90, Math.round((w * h) / 16000));
+      const count = Math.min(70, Math.round((w * h) / 18000));
       nodes = nodes.slice(0, count);
       while (nodes.length < count) {
         nodes.push({
@@ -62,8 +62,9 @@ export function NetworkBackground() {
           const b = nodes[j];
           const dx = a.x - b.x;
           const dy = a.y - b.y;
-          const d = Math.hypot(dx, dy);
-          if (d < LINK_DIST) {
+          const d2 = dx * dx + dy * dy;
+          if (d2 < LINK_DIST * LINK_DIST) {
+            const d = Math.sqrt(d2);
             ctx.strokeStyle = `rgba(129, 140, 248, ${(1 - d / LINK_DIST) * 0.18})`;
             ctx.lineWidth = 1;
             ctx.beginPath();

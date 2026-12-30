@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  // Hide the "N" dev badge in the corner (dev only; errors still show).
+  devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

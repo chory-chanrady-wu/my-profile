@@ -65,6 +65,90 @@ export const Icon = {
       <circle cx="12" cy="10" r="2.5" />
     </svg>
   ),
+  api: (p: P) => (
+    <svg {...base} {...p}>
+      <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
+    </svg>
+  ),
+  cart: (p: P) => (
+    <svg {...base} {...p}>
+      <circle cx="9" cy="20" r="1.5" />
+      <circle cx="18" cy="20" r="1.5" />
+      <path d="M2 3h3l2.7 12.2a2 2 0 0 0 2 1.8h7.6a2 2 0 0 0 2-1.6L21 8H6" />
+    </svg>
+  ),
+  rocket: (p: P) => (
+    <svg {...base} {...p}>
+      <path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.1 2.1 0 0 0-2.9-.1Z" />
+      <path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2Z" />
+      <path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5" />
+    </svg>
+  ),
+  wrench: (p: P) => (
+    <svg {...base} {...p}>
+      <path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.1 2.1 0 0 1-3-3l9.4-9.4a4 4 0 0 0-2-2Z" />
+      <path d="M14.7 6.3 17 4a4 4 0 0 1 3 3l-2.3 2.3" />
+    </svg>
+  ),
+  radar: (p: P) => (
+    <svg {...base} {...p}>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <path d="m12 12 6-6" />
+      <circle cx="12" cy="12" r="1" />
+    </svg>
+  ),
+  users: (p: P) => (
+    <svg {...base} {...p}>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+      <path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6" />
+    </svg>
+  ),
+  presentation: (p: P) => (
+    <svg {...base} {...p}>
+      <rect x="3" y="3" width="18" height="12" rx="1.5" />
+      <path d="M12 15v4M8 21l4-2 4 2M7 11l3-3 2 2 4-4" />
+    </svg>
+  ),
+  bulb: (p: P) => (
+    <svg {...base} {...p}>
+      <path d="M9 18h6M10 21h4" />
+      <path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z" />
+    </svg>
+  ),
+  clock: (p: P) => (
+    <svg {...base} {...p}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </svg>
+  ),
+  sparkles: (p: P) => (
+    <svg {...base} {...p}>
+      <path d="M10 3 11.8 8.2 17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8L10 3Z" />
+      <path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9L18 14Z" />
+    </svg>
+  ),
+  kanban: (p: P) => (
+    <svg {...base} {...p}>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M8 7v7M12 7v4M16 7v9" />
+    </svg>
+  ),
+  cycle: (p: P) => (
+    <svg {...base} {...p}>
+      <path d="M20 11a8 8 0 0 0-14.6-4.5L3 9" />
+      <path d="M3 4v5h5" />
+      <path d="M4 13a8 8 0 0 0 14.6 4.5L21 15" />
+      <path d="M21 20v-5h-5" />
+    </svg>
+  ),
+  layers: (p: P) => (
+    <svg {...base} {...p}>
+      <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+      <path d="m3 13 9 5 9-5" />
+    </svg>
+  ),
   arrow: (p: P) => (
     <svg {...base} {...p}>
       <path d="M7 17 17 7M8 7h9v9" />
@@ -98,3 +182,5 @@ export const Icon = {
     </svg>
   ),
 };
+
+export type IconName = keyof typeof Icon;

@@ -6,6 +6,7 @@ import { ContactForm } from "./components/ContactForm";
 import { Icon } from "./components/icons";
 import { CardSpotlight, CountUp, Typewriter } from "./components/Effects";
 import { NetworkBackground } from "./components/NetworkBackground";
+import { TopicGrid } from "./components/TopicGrid";
 import {
   about,
   certifications,
@@ -32,12 +33,19 @@ function Section({
   title: string;
   children: ReactNode;
 }) {
+  // Odd sections (01, 03, 05) sit on the left; even ones mirror to the right.
+  const right = Number(index) % 2 === 0;
   return (
-    <section id={id} className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
-      <div className="reveal mb-8 flex items-center gap-4">
+    <section
+      id={id}
+      className={`mx-auto max-w-6xl px-6 py-12 sm:py-16 ${right ? "from-right" : "from-left"}`}
+    >
+      <div className={`reveal mb-8 flex items-center gap-4 ${right ? "flex-row-reverse text-right" : ""}`}>
         <span className="font-mono text-sm text-accent">{index}</span>
         <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
-        <span className="h-px flex-1 bg-gradient-to-r from-line to-transparent" />
+        <span
+          className={`h-px flex-1 from-line to-transparent ${right ? "bg-gradient-to-l" : "bg-gradient-to-r"}`}
+        />
       </div>
       {children}
     </section>
@@ -65,11 +73,18 @@ export default function Home() {
     { href: `mailto:${profile.email}`, label: "Email", icon: Icon.mail },
   ].filter(Boolean) as { href: string; label: string; icon: (p: object) => ReactNode }[];
 
+  // logo: white brand logo in public/icons/; tone: the brand-coloured tile behind it.
   const contacts = [
-    { icon: Icon.mail, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
-    { icon: Icon.phone, label: "Phone", value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}` },
-    { icon: Icon.send, label: "Telegram", value: `@${profile.telegram}`, href: `https://t.me/${profile.telegram}` },
-    { icon: Icon.pin, label: "Location", value: profile.location.join(", "), href: "" },
+    { logo: "gmail", tone: "bg-[#EA4335]", label: "Email", value: profile.email, href: `mailto:${profile.email}` },
+    { logo: "", tone: "bg-[#22C55E]", label: "Phone", value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}` },
+    { logo: "telegram", tone: "bg-[#26A5E4]", label: "Telegram", value: `@${profile.telegram}`, href: `https://t.me/${profile.telegram}` },
+    {
+      logo: "googlemaps",
+      tone: "bg-[#4285F4]",
+      label: "Location",
+      value: profile.location.join(", "),
+      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(profile.location.join(", "))}`,
+    },
   ];
 
   return (
@@ -85,8 +100,9 @@ export default function Home() {
       <main id="top" className="relative overflow-x-clip">
         <div aria-hidden className="bg-aurora pointer-events-none absolute inset-x-0 top-0 h-[60rem]" />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[60rem] overflow-hidden">
-          <div className="blob absolute top-24 right-[8%] size-[28rem] rounded-full bg-accent-2/15 blur-[110px]" />
-          <div className="blob-slow absolute top-72 left-[4%] size-[24rem] rounded-full bg-accent/10 blur-[110px]" />
+          {/* Soft gradients instead of filter: blur() — same look, far cheaper while scrolling */}
+          <div className="blob absolute top-0 right-0 size-[44rem] rounded-full bg-[radial-gradient(circle,rgb(129_140_248/0.16),transparent_65%)] will-change-transform" />
+          <div className="blob-slow absolute top-48 -left-24 size-[38rem] rounded-full bg-[radial-gradient(circle,rgb(94_234_212/0.11),transparent_65%)] will-change-transform" />
         </div>
         <div aria-hidden className="bg-grid pointer-events-none absolute inset-x-0 top-0 h-[48rem]" />
 
@@ -138,8 +154,8 @@ export default function Home() {
 
             {/* Profile card */}
             <div className="fade-up [animation-delay:150ms]">
-              <div className="card bob relative overflow-hidden p-6">
-                <div className="absolute -top-20 -right-20 size-56 rounded-full bg-accent-2/20 blur-3xl" />
+              <div className="card bob relative overflow-hidden p-6 will-change-transform">
+                <div className="absolute -top-32 -right-32 size-80 rounded-full bg-[radial-gradient(circle,rgb(129_140_248/0.28),transparent_65%)]" />
                 <div className="spin-border relative rounded-2xl p-[2px]">
                   <div className="relative aspect-[4/5] overflow-hidden rounded-[calc(1rem-2px)] bg-white">
                     <Image
@@ -248,7 +264,7 @@ export default function Home() {
           <h3 className="reveal mt-10 mb-5 flex items-center gap-2 text-lg font-semibold">
             <Icon.book className="text-accent" /> Courses
           </h3>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4">
             {courses.map((c) => (
               <div key={c.school} className="card card-hover reveal p-5">
                 <div className="flex items-start justify-between gap-4">
@@ -261,13 +277,10 @@ export default function Home() {
                   <StatusBadge status={c.status} />
                 </div>
                 {c.topics.length > 0 && (
-                  <div className="mt-4 flex flex-wrap gap-1.5 border-t border-line pt-4">
-                    {c.topics.map((t) => (
-                      <span key={t} className="rounded-md bg-white/[0.04] px-2 py-1 text-xs text-muted">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
+                  <TopicGrid
+                    topics={c.topics}
+                    className="mt-4 grid-cols-2 border-t border-line pt-5 sm:grid-cols-3 lg:grid-cols-6"
+                  />
                 )}
               </div>
             ))}
@@ -298,23 +311,17 @@ export default function Home() {
 
         {/* Skills */}
         <Section id="skills" index="04" title="Skills & Expertise">
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4">
             {skillGroups.map((g) => (
               <div key={g.title} className="card reveal p-6">
                 <h3 className="font-semibold">{g.title}</h3>
-                <div className="chips mt-4 flex flex-wrap gap-2">
-                  {g.items.map((s) => (
-                    <span
-                      key={s}
-                      className="rounded-lg border border-line bg-white/[0.02] px-3 py-1.5 text-sm text-muted transition hover:border-accent/50 hover:text-ink"
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
+                <TopicGrid
+                  topics={g.items}
+                  className="mt-4 grid-cols-2 border-t border-line pt-5 sm:grid-cols-4 lg:grid-cols-8"
+                />
               </div>
             ))}
-            <div className="card reveal p-6 md:col-span-2">
+            <div className="card reveal p-6">
               <h3 className="font-semibold">Languages</h3>
               <div className="mt-5 grid gap-6 sm:grid-cols-2">
                 {languages.map((l) => (
@@ -412,11 +419,17 @@ export default function Home() {
                 to connect!
               </p>
               <ul className="mt-8 space-y-3">
-                {contacts.map(({ icon: I, label, value, href }) => {
+                {contacts.map(({ logo, tone, label, value, href }) => {
                   const inner = (
                     <>
-                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
-                        <I />
+                      <span
+                        className={`icon-pop grid size-11 shrink-0 place-items-center rounded-xl text-white shadow-lg shadow-black/30 ${tone}`}
+                      >
+                        {logo ? (
+                          <Image src={`/icons/${logo}.svg`} alt="" width={22} height={22} unoptimized />
+                        ) : (
+                          <Icon.phone width={22} height={22} strokeWidth={2.2} />
+                        )}
                       </span>
                       <span className="min-w-0">
                         <span className="block text-xs text-muted">{label}</span>
@@ -451,11 +464,8 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-8 text-sm text-muted sm:flex-row">
+        <div className="mx-auto max-w-6xl px-6 py-8 text-center text-sm text-muted">
           <p>© 2026 {profile.name}. All rights reserved.</p>
-          <p>
-            Built with Next.js &amp; Tailwind CSS <span className="text-red-400">❤</span>
-          </p>
         </div>
       </footer>
     </>

@@ -2,6 +2,12 @@
 
 import { useState } from "react";
 import type { Job } from "../data";
+import { LiveCounter, LiveShort, pastDuration } from "./Duration";
+
+function DurationLabel({ job }: { job: Job }) {
+  if (!job.end) return <LiveShort since={job.start} />;
+  return <>{pastDuration(job.start, job.end)}</>;
+}
 
 export function ExperienceTabs({ jobs }: { jobs: Job[] }) {
   const [i, setI] = useState(0);
@@ -24,8 +30,16 @@ export function ExperienceTabs({ jobs }: { jobs: Job[] }) {
                 : "border-line text-muted hover:border-line hover:bg-white/[0.03] hover:text-ink"
             }`}
           >
-            <span className="block font-medium">{j.short}</span>
+            <span className="flex items-center gap-2 font-medium">
+              {j.short}
+              {!j.end && <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" aria-label="Current" />}
+            </span>
             {j.period && <span className="mt-0.5 block font-mono text-xs opacity-70">{j.period}</span>}
+            {(!j.end || pastDuration(j.start, j.end)) && (
+              <span className={`mt-1 block text-xs ${i === idx ? "text-accent" : "text-accent/70"}`}>
+                <DurationLabel job={j} />
+              </span>
+            )}
           </button>
         ))}
       </div>
@@ -36,12 +50,25 @@ export function ExperienceTabs({ jobs }: { jobs: Job[] }) {
             <h3 className="text-xl font-semibold">{job.role}</h3>
             <p className="mt-1 text-accent">{job.company}</p>
           </div>
-          {job.period && (
-            <span className="rounded-full border border-line px-3 py-1 font-mono text-xs text-muted">
-              {job.period}
-            </span>
-          )}
+          <div className="flex flex-col items-end gap-1.5">
+            {job.period && (
+              <span className="rounded-full border border-line px-3 py-1 font-mono text-xs text-muted">
+                {job.period}
+              </span>
+            )}
+            {job.end && pastDuration(job.start, job.end) && (
+              <span className="rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
+                {pastDuration(job.start, job.end)}
+              </span>
+            )}
+          </div>
         </div>
+
+        {!job.end && (
+          <div className="mt-6">
+            <LiveCounter since={job.start} />
+          </div>
+        )}
 
         <ul className="mt-6 space-y-3">
           {job.points.map((p) => (

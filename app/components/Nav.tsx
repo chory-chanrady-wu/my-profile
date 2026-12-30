@@ -33,13 +33,13 @@ export function Nav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || open ? "border-b border-line/70 bg-bg/75 backdrop-blur-xl" : "border-b border-transparent"
+        scrolled || open ? "border-b border-line/70 bg-bg/85 backdrop-blur-md" : "border-b border-transparent"
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <a href="#top" className="group flex items-center gap-2 font-semibold tracking-tight">
-          <span className="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-accent to-accent-2 text-sm font-bold text-bg">
-            CC
+          <span className="wave inline-block text-2xl leading-none" role="img" aria-label="Waving hand">
+            👋
           </span>
           <span className="hidden sm:inline">CHORY Chanrady</span>
         </a>

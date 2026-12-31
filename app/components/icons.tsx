@@ -70,6 +70,18 @@ export const Icon = {
       <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
     </svg>
   ),
+  payment: (p: P) => (
+    <svg {...base} {...p}>
+      <rect x="2" y="5" width="20" height="14" rx="2.5" />
+      <path d="M2 10h20M6 15h4" />
+    </svg>
+  ),
+  app: (p: P) => (
+    <svg {...base} {...p}>
+      <rect x="6" y="2" width="12" height="20" rx="2.5" />
+      <path d="M11 18h2" />
+    </svg>
+  ),
   cart: (p: P) => (
     <svg {...base} {...p}>
       <circle cx="9" cy="20" r="1.5" />

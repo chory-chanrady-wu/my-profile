@@ -32,28 +32,56 @@ export const about = [
   "Before Wing Bank, I spent three and a half years at Advanced Bank of Asia Limited as an IT Asset Management QA Supervisor, ensuring security compliance across Production, Pre-Production, and UAT environments. My journey in IT started with hands-on technical support roles at Lucky Private Limited and Woori Bank Cambodia. I'm passionate about maintaining secure, efficient IT infrastructure, and in 2026 I completed my Master's degree in Computer Science and Technology at Western University.",
 ];
 
-export const focusAreas = [
+// logos: brand logos from public/icons/ with their drawn size.
+// icons: coloured tiles for things that aren't a brand; tone is the tile's gradient.
+export type FocusArea = {
+  title: string;
+  text: string;
+  logos?: { name: string; file: string; width: number; height: number }[];
+  icons?: { name: string; icon: IconName; tone: string }[];
+};
+
+export const focusAreas: FocusArea[] = [
   {
-    title: "System Administration",
-    text: "Linux OS, Windows Server, and infrastructure management with hands-on experience.",
-    icon: "server",
+    title: "Log Analyst",
+    text: "Analysing logs, metrics, and alerts with Kibana, Grafana, Zabbix, and Coroot to find the cause of incidents.",
+    logos: [
+      { name: "Kibana", file: "kibana", width: 34, height: 34 },
+      { name: "Grafana", file: "grafana", width: 34, height: 34 },
+      { name: "Zabbix", file: "zabbix", width: 32, height: 32 },
+      { name: "Coroot", file: "coroot", width: 32, height: 32 },
+    ],
   },
   {
-    title: "Cybersecurity",
-    text: "Security tooling including Tenable, Kaspersky, and CrowdStrike EDR, plus alert response with security teams.",
-    icon: "shield",
+    title: "Application",
+    text: "L2 support for critical banking applications, including Bakong, TaranDM, payment services, and mobile apps.",
+    logos: [
+      { name: "Bakong", file: "bakong", width: 34, height: 34 },
+      { name: "TaranDM", file: "tarandm", width: 34, height: 34 },
+    ],
+    icons: [
+      { name: "Payment Service", icon: "payment", tone: "from-emerald-500 to-teal-400" },
+      { name: "App", icon: "app", tone: "from-indigo-500 to-violet-500" },
+    ],
   },
   {
-    title: "Databases",
-    text: "SQL Server and Oracle database management.",
-    icon: "database",
+    title: "Database",
+    text: "SQL Server, Oracle, and PostgreSQL, using SQL to investigate application data and failed transactions.",
+    logos: [
+      { name: "SQL Server", file: "microsoftsqlserver", width: 36, height: 36 },
+      { name: "Oracle", file: "oracle", width: 76, height: 10 },
+      { name: "PostgreSQL", file: "postgresql", width: 34, height: 34 },
+    ],
   },
   {
-    title: "Networking",
-    text: "CCNA trained, with expertise in network configuration and troubleshooting.",
-    icon: "network",
+    title: "Network",
+    text: "CCNA trained, with expertise in network configuration, troubleshooting, and F5.",
+    logos: [
+      { name: "Cisco", file: "cisco", width: 64, height: 36 },
+      { name: "F5", file: "f5", width: 36, height: 36 },
+    ],
   },
-] as const;
+];
 
 export const education = [
   {

@@ -270,12 +270,36 @@ export default function Home() {
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               {focusAreas.map((f) => {
-                const I = Icon[f.icon];
                 return (
                   <div key={f.title} className="card card-hover reveal p-5">
-                    <span className="icon-pop grid size-10 place-items-center rounded-xl bg-accent/10 text-accent">
-                      <I />
-                    </span>
+                    <div className="icon-pop flex h-10 w-fit items-center gap-2.5">
+                      {f.logos?.map((l) => (
+                        <Image
+                          key={l.file}
+                          src={`/icons/${l.file}.svg`}
+                          alt={l.name}
+                          title={l.name}
+                          width={l.width}
+                          height={l.height}
+                          unoptimized
+                          style={{ width: l.width, height: l.height }}
+                        />
+                      ))}
+                      {f.icons?.map(({ name, icon, tone }) => {
+                        const I = Icon[icon];
+                        return (
+                          <span
+                            key={name}
+                            role="img"
+                            aria-label={name}
+                            title={name}
+                            className={`grid size-[34px] place-items-center rounded-lg bg-gradient-to-br text-white shadow-lg shadow-black/30 ${tone}`}
+                          >
+                            <I width={20} height={20} strokeWidth={2.2} />
+                          </span>
+                        );
+                      })}
+                    </div>
                     <h3 className="mt-4 font-semibold">{f.title}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-muted">{f.text}</p>
                   </div>

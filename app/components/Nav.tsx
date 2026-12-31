@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { nav } from "../data";
+import { RunningAnimals } from "./RunningAnimals";
 
 /** Highlight that glides to the current link, or to the one being pointed at. */
 function NavLinks({ active }: { active: string }) {
@@ -75,16 +76,44 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
+    // After a click, the highlight goes straight to that link and ignores sections passed on the way.
+    let heading = "";
+    const onClick = (e: MouseEvent) => {
+      const href = (e.target as Element | null)?.closest?.('a[href^="#"]')?.getAttribute("href");
+      const id = nav.find((n) => href === `#${n.id}`)?.id;
+      if (!id) return;
+      heading = id;
+      setActive(id);
+    };
+    // Interrupting the glide by hand puts the highlight back on the section in view.
+    const release = () => {
+      if (!heading) return;
+      heading = "";
+      const middle = window.innerHeight * 0.47;
+      const current = nav.find(({ id }) => {
+        const box = document.getElementById(id)?.getBoundingClientRect();
+        return box && box.top <= middle && box.bottom >= middle;
+      });
+      setActive(current?.id ?? "");
+    };
+    const manual = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+    document.addEventListener("click", onClick);
+    manual.forEach((type) => window.addEventListener(type, release, { passive: true }));
+
     const onScroll = () => {
       setScrolled(window.scrollY > 12);
-      if (window.scrollY <= 12) setActive(""); // back at the top: no section is current
+      if (window.scrollY <= 12 && !heading) setActive(""); // back at the top: no section is current
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+        for (const e of entries) {
+          if (!e.isIntersecting || (heading && heading !== e.target.id)) continue;
+          heading = "";
+          setActive(e.target.id);
+        }
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
@@ -94,6 +123,8 @@ export function Nav() {
     });
 
     return () => {
+      document.removeEventListener("click", onClick);
+      manual.forEach((type) => window.removeEventListener(type, release));
       window.removeEventListener("scroll", onScroll);
       observer.disconnect();
     };
@@ -105,7 +136,8 @@ export function Nav() {
         scrolled || open ? "nav-lit border-b border-line/70 bg-bg/85 backdrop-blur-md" : "border-b border-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+      <RunningAnimals />
+      <nav className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <a href="#top" className="group flex items-center gap-2 font-semibold tracking-tight">
           <span className="wave inline-block text-2xl leading-none" role="img" aria-label="Waving hand">
             👋

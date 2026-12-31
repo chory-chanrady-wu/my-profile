@@ -511,3 +511,53 @@ body {
   0%, 45%, 100% { text-shadow: none; }
   20% { text-shadow: 0 0 12px var(--color-accent), 0 0 4px var(--color-accent); }
 }
+
+/* Animals running along the nav bar, left to right, then in again from the left.
+   --lap is one crossing; --place (0 to 1) spaces them evenly. Phones use a track wider than the
+   screen so the animals don't bunch up. */
+@media (prefers-reduced-motion: no-preference) {
+  .animal-run {
+    --lap: 16s;
+    display: block;
+    animation: animal-run var(--lap) linear calc(var(--lap) * var(--place) * -1) infinite;
+  }
+  .animal-body {
+    animation: animal-bob var(--step) ease-in-out infinite alternate;
+  }
+  .animal-leg,
+  .animal-tail {
+    transform-box: view-box;
+    animation: animal-swing var(--step) ease-in-out infinite alternate;
+  }
+  .animal-hind {
+    transform-origin: 19px 22px;
+  }
+  .animal-front {
+    transform-origin: 41px 22px;
+    animation-direction: alternate-reverse;
+  }
+  .animal-far {
+    animation-delay: -0.07s;
+  }
+  .animal-tail {
+    transform-origin: 15px 17px;
+    animation-name: animal-tail;
+    animation-duration: calc(var(--step) * 2);
+  }
+}
+@keyframes animal-run {
+  from { transform: translateX(-60px); }
+  to { transform: translateX(max(100vw, 46rem)); }
+}
+@keyframes animal-bob {
+  from { transform: translateY(1px) rotate(-1.5deg); }
+  to { transform: translateY(-2px) rotate(1.5deg); }
+}
+@keyframes animal-swing {
+  from { transform: rotate(-42deg); }
+  to { transform: rotate(42deg); }
+}
+@keyframes animal-tail {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(14deg); }
+}

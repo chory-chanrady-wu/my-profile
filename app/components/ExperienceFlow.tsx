@@ -1,13 +1,15 @@
 import Image from "next/image";
 import type { Job } from "../data";
+import { translator, type Lang } from "../translations";
 import { LiveCounter } from "./Duration";
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /** "3 yrs 6 mos" style label. */
-function formatMonths(total: number) {
+function formatMonths(total: number, lang: Lang) {
   const y = Math.floor(total / 12);
   const m = total % 12;
+  if (lang === "km") return [y && `${y} ឆ្នាំ`, m && `${m} ខែ`].filter(Boolean).join(" ") || "< 1 ខែ";
   return [y && plural(y, "yr", "yrs"), m && plural(m, "mo", "mos")].filter(Boolean).join(" ") || "< 1 mo";
 }
 
@@ -15,11 +17,11 @@ function formatMonths(total: number) {
  * Length of a finished job, counting both the first and last month (like LinkedIn).
  * Dates are "YYYY-MM" or "YYYY-MM-DD"; returns null if a month is missing.
  */
-function pastDuration(start: string, end: string) {
+function pastDuration(start: string, end: string, lang: Lang) {
   const [sy, sm] = start.split("-").map(Number);
   const [ey, em] = end.split("-").map(Number);
   if (!sm || !em) return null;
-  return formatMonths((ey - sy) * 12 + (em - sm) + 1);
+  return formatMonths((ey - sy) * 12 + (em - sm) + 1, lang);
 }
 
 /**
@@ -64,8 +66,9 @@ function Connector({ toRight }: { toRight: boolean }) {
   );
 }
 
-function JobCard({ job }: { job: Job }) {
-  const duration = job.end && pastDuration(job.start, job.end);
+function JobCard({ job, lang }: { job: Job; lang: Lang }) {
+  const t = translator(lang);
+  const duration = job.end && pastDuration(job.start, job.end, lang);
   return (
     <article className={`card p-5 sm:p-6 ${job.end ? "" : "!border-accent/70"}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -92,7 +95,11 @@ function JobCard({ job }: { job: Job }) {
 
       {!job.end && (
         <div className="mt-5">
-          <LiveCounter since={job.start} />
+          <LiveCounter
+            since={job.start}
+            title={t("Time in current position")}
+            labels={t(["Years", "Months", "Days", "Hours", "Mins", "Secs"])}
+          />
         </div>
       )}
 
@@ -117,14 +124,14 @@ function JobCard({ job }: { job: Job }) {
 }
 
 /** Every job with its description, linked one to the next, newest first. */
-export function ExperienceFlow({ jobs }: { jobs: Job[] }) {
+export function ExperienceFlow({ jobs, lang }: { jobs: Job[]; lang: Lang }) {
   return (
     <ol>
       {jobs.map((job, i) => (
         <li key={job.company}>
           {i > 0 && <Connector toRight={i % 2 === 1} />}
           <div className={`job-slide lg:w-[72%] ${i % 2 === 1 ? "from-right lg:ml-auto" : "from-left"}`}>
-            <JobCard job={job} />
+            <JobCard job={job} lang={lang} />
           </div>
         </li>
       ))}

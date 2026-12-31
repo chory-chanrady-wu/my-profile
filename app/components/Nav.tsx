@@ -1,11 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Link from "next/link";
 import { nav } from "../data";
+import type { Lang } from "../translations";
 import { RunningAnimals } from "./RunningAnimals";
 
+type NavItem = { id: string; label: string };
+
 /** Highlight that glides to the current link, or to the one being pointed at. */
-function NavLinks({ active }: { active: string }) {
+function NavLinks({ active, items }: { active: string; items: NavItem[] }) {
   const [hovered, setHovered] = useState("");
   const pillRef = useRef<HTMLSpanElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
@@ -49,7 +53,7 @@ function NavLinks({ active }: { active: string }) {
     <div className="relative hidden md:block">
       <span ref={pillRef} aria-hidden className="nav-pill absolute inset-y-0 left-0 rounded-full bg-white/[0.07] opacity-0" />
       <ul ref={listRef} onPointerLeave={() => setHovered("")} className="relative flex items-center gap-1">
-        {nav.map(({ id, label }, i) => (
+        {items.map(({ id, label }, i) => (
           <li key={id} className="nav-item" style={{ "--i": i } as CSSProperties}>
             <a
               href={`#${id}`}
@@ -70,7 +74,31 @@ function NavLinks({ active }: { active: string }) {
   );
 }
 
-export function Nav() {
+/** Opens the same section of the page in the other language. */
+function LanguageLink({ lang, active }: { lang: Lang; active: string }) {
+  const [path, label, other] = lang === "en" ? ["/km", "ខ្មែរ", "km"] : ["/", "English", "en"];
+  return (
+    <Link
+      href={active ? `${path}#${active}` : path}
+      lang={other}
+      hrefLang={other}
+      className="rounded-full border border-line px-3.5 py-1.5 text-sm transition hover:border-accent/50 hover:text-accent"
+    >
+      {label}
+    </Link>
+  );
+}
+
+export function Nav({
+  lang,
+  items,
+  menuLabels,
+}: {
+  lang: Lang;
+  /** Same sections as `nav` in data.ts, with labels in the page's language. */
+  items: NavItem[];
+  menuLabels: { open: string; close: string };
+}) {
   const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -142,32 +170,35 @@ export function Nav() {
           <span className="wave inline-block text-2xl leading-none" role="img" aria-label="Waving hand">
             👋
           </span>
-          <span className="hidden sm:inline">CHORY Chanrady</span>
+          <span className="hidden sm:inline md:hidden lg:inline">CHORY Chanrady</span>
         </a>
 
-        <NavLinks active={active} />
+        <NavLinks active={active} items={items} />
 
-        <button
-          type="button"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="grid size-10 place-items-center rounded-lg border border-line md:hidden"
-        >
-          <span className="relative block h-3 w-5">
-            <span
-              className={`absolute left-0 h-0.5 w-5 bg-ink transition-all ${open ? "top-1.5 rotate-45" : "top-0"}`}
-            />
-            <span
-              className={`absolute left-0 h-0.5 w-5 bg-ink transition-all ${open ? "top-1.5 -rotate-45" : "top-3"}`}
-            />
-          </span>
-        </button>
+        <div className="flex items-center gap-3">
+          <LanguageLink lang={lang} active={active} />
+          <button
+            type="button"
+            aria-label={open ? menuLabels.close : menuLabels.open}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="grid size-10 place-items-center rounded-lg border border-line md:hidden"
+          >
+            <span className="relative block h-3 w-5">
+              <span
+                className={`absolute left-0 h-0.5 w-5 bg-ink transition-all ${open ? "top-1.5 rotate-45" : "top-0"}`}
+              />
+              <span
+                className={`absolute left-0 h-0.5 w-5 bg-ink transition-all ${open ? "top-1.5 -rotate-45" : "top-3"}`}
+              />
+            </span>
+          </button>
+        </div>
       </nav>
 
       {open && (
         <ul className="border-t border-line/70 px-6 py-4 md:hidden">
-          {nav.map(({ id, label }, i) => (
+          {items.map(({ id, label }, i) => (
             <li key={id} className="nav-item" style={{ "--i": i } as CSSProperties}>
               <a
                 href={`#${id}`}

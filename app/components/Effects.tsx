@@ -39,6 +39,9 @@ export function BoxLights() {
   return null;
 }
 
+/** Letters as typed. A Khmer consonant stays with its vowels and subscripts, which can't be shown alone. */
+const letters = (text: string) => text.match(/[\u1780-\u17b3](?:\u17d2[\u1780-\u17b3]|[\u17b4-\u17d1\u17d3\u17dd])*|[^]/gu) ?? [];
+
 /** Types out each phrase, pauses, deletes it, then moves to the next. */
 export function Typewriter({ phrases }: { phrases: string[] }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -48,14 +51,14 @@ export function Typewriter({ phrases }: { phrases: string[] }) {
     if (!el || reducedMotion() || phrases.length < 2) return;
 
     let phrase = 0;
-    let chars = phrases[0].length;
+    let chars = letters(phrases[0]).length;
     let deleting = true;
     let timer: ReturnType<typeof setTimeout>;
 
     const tick = () => {
-      const text = phrases[phrase];
+      const text = letters(phrases[phrase]);
       chars += deleting ? -1 : 1;
-      el.textContent = text.slice(0, chars);
+      el.textContent = text.slice(0, chars).join("");
 
       let delay = deleting ? 35 : 70;
       if (!deleting && chars === text.length) {

@@ -8,8 +8,8 @@
   --color-muted: #8b95a9;
   --color-accent: #5eead4;
   --color-accent-2: #818cf8;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), var(--font-khmer, sans-serif);
+  --font-mono: var(--font-geist-mono), var(--font-khmer, monospace);
 }
 
 html {
@@ -592,4 +592,12 @@ html:has(.welcome[open]) {
       transform: translateY(20px) scale(0.94);
     }
   }
+}
+
+/* Khmer page: letters stack above and below the line, so they need more height and no tightening */
+html:lang(km) * {
+  letter-spacing: normal;
+}
+html:lang(km) :is(h2, h3, h4, .leading-snug, .text-gradient) {
+  line-height: 1.6;
 }

@@ -2,5 +2,9 @@ import type { MetadataRoute } from "next";
 import { siteUrl } from "./data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: siteUrl }];
+  const alternates = { languages: { en: siteUrl, km: `${siteUrl}/km` } };
+  return [
+    { url: siteUrl, alternates },
+    { url: `${siteUrl}/km`, alternates },
+  ];
 }

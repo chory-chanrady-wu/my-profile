@@ -1,7 +1,73 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { nav } from "../data";
+
+/** Highlight that glides to the current link, or to the one being pointed at. */
+function NavLinks({ active }: { active: string }) {
+  const [hovered, setHovered] = useState("");
+  const pillRef = useRef<HTMLSpanElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const target = hovered || active;
+
+  useEffect(() => {
+    const pill = pillRef.current;
+    const list = listRef.current;
+    if (!pill || !list) return;
+
+    const place = (glide: boolean) => {
+      const item = list.children[nav.findIndex(({ id }) => id === target)] as HTMLElement | undefined;
+      if (!item) {
+        pill.style.opacity = "0";
+        return;
+      }
+      // Appear in place when hidden; only glide from one link to another.
+      const jump = !glide || pill.style.opacity !== "1";
+      if (jump) pill.style.transition = "opacity 0.3s";
+      pill.style.transform = `translateX(${item.offsetLeft}px)`;
+      pill.style.width = `${item.offsetWidth}px`;
+      pill.style.opacity = "1";
+      if (jump) {
+        void pill.offsetWidth; // apply the jump before turning the glide back on
+        pill.style.transition = "";
+      }
+    };
+
+    place(true);
+    // Link widths change when the web font loads or the window is resized.
+    let first = true;
+    const observer = new ResizeObserver(() => {
+      if (!first) place(false);
+      first = false;
+    });
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [target]);
+
+  return (
+    <div className="relative hidden md:block">
+      <span ref={pillRef} aria-hidden className="nav-pill absolute inset-y-0 left-0 rounded-full bg-white/[0.07] opacity-0" />
+      <ul ref={listRef} onPointerLeave={() => setHovered("")} className="relative flex items-center gap-1">
+        {nav.map(({ id, label }, i) => (
+          <li key={id} className="nav-item" style={{ "--i": i } as CSSProperties}>
+            <a
+              href={`#${id}`}
+              aria-current={active === id ? "true" : undefined}
+              onPointerEnter={() => setHovered(id)}
+              onFocus={() => setHovered(id)}
+              onBlur={() => setHovered("")}
+              className={`block rounded-full px-3.5 py-1.5 text-sm transition-colors duration-300 ${
+                target === id ? "text-ink" : active === id ? "text-accent" : "text-muted"
+              }`}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function Nav() {
   const [active, setActive] = useState("");
@@ -9,7 +75,10 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+      if (window.scrollY <= 12) setActive(""); // back at the top: no section is current
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -32,8 +101,8 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || open ? "border-b border-line/70 bg-bg/85 backdrop-blur-md" : "border-b border-transparent"
+      className={`nav-bar fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || open ? "nav-lit border-b border-line/70 bg-bg/85 backdrop-blur-md" : "border-b border-transparent"
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
@@ -44,20 +113,7 @@ export function Nav() {
           <span className="hidden sm:inline">CHORY Chanrady</span>
         </a>
 
-        <ul className="hidden items-center gap-1 md:flex">
-          {nav.map(({ id, label }) => (
-            <li key={id}>
-              <a
-                href={`#${id}`}
-                className={`rounded-full px-3.5 py-1.5 text-sm transition-colors ${
-                  active === id ? "bg-white/[0.07] text-ink" : "text-muted hover:text-ink"
-                }`}
-              >
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <NavLinks active={active} />
 
         <button
           type="button"
@@ -79,8 +135,8 @@ export function Nav() {
 
       {open && (
         <ul className="border-t border-line/70 px-6 py-4 md:hidden">
-          {nav.map(({ id, label }) => (
-            <li key={id}>
+          {nav.map(({ id, label }, i) => (
+            <li key={id} className="nav-item" style={{ "--i": i } as CSSProperties}>
               <a
                 href={`#${id}`}
                 onClick={() => setOpen(false)}

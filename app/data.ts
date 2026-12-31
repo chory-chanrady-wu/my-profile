@@ -142,7 +142,7 @@ export const certifications = [
 
 export type Job = {
   company: string;
-  short: string;
+  icon: IconName; // shown in the job card
   role: string;
   period: string;
   // "YYYY-MM-DD" or "YYYY-MM" (a year alone shows no duration). No end = current job, counted live.
@@ -155,7 +155,7 @@ export type Job = {
 export const experience: Job[] = [
   {
     company: "Wing Bank (Cambodia) Plc",
-    short: "Wing Bank",
+    icon: "radar",
     role: "Senior Application Support Engineer",
     period: "Jul 2026 – Present",
     start: "2026-07-06",
@@ -173,7 +173,7 @@ export const experience: Job[] = [
   },
   {
     company: "Advanced Bank of Asia Limited",
-    short: "ABA Bank",
+    icon: "layers",
     role: "IT Asset Management QA Supervisor",
     period: "Jan 2023 – Jun 2026",
     start: "2023-01",
@@ -194,7 +194,7 @@ export const experience: Job[] = [
   },
   {
     company: "Woori Bank Cambodia",
-    short: "Woori Bank",
+    icon: "users",
     role: "IT Service Desk",
     period: "Jul 2022 – Jan 2023",
     start: "2022-07",
@@ -211,7 +211,7 @@ export const experience: Job[] = [
   },
   {
     company: "Lucky Private Limited Co Ltd",
-    short: "Lucky Private",
+    icon: "cart",
     role: "Confidential Admin",
     period: "Jun 2021 – Jun 2022",
     start: "2021-06",

@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { Nav } from "./components/Nav";
-import { ExperienceTabs } from "./components/ExperienceTabs";
+import { ExperienceFlow } from "./components/ExperienceFlow";
 import { ContactForm } from "./components/ContactForm";
 import { Icon } from "./components/icons";
-import { CardSpotlight, CountUp, Typewriter } from "./components/Effects";
+import { BoxLights, CardSpotlight, CountUp, Typewriter } from "./components/Effects";
 import { NetworkBackground } from "./components/NetworkBackground";
 import { TopicGrid } from "./components/TopicGrid";
 import {
@@ -76,10 +76,10 @@ function Section({
       className={`mx-auto max-w-6xl px-6 py-12 sm:py-16 ${right ? "from-right" : "from-left"}`}
     >
       <div className={`reveal mb-8 flex items-center gap-4 ${right ? "flex-row-reverse text-right" : ""}`}>
-        <span className="font-mono text-sm text-accent">{index}</span>
-        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+        <span className="title-index font-mono text-sm text-accent">{index}</span>
+        <h2 className="title-shine text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
         <span
-          className={`h-px flex-1 from-line to-transparent ${right ? "bg-gradient-to-l" : "bg-gradient-to-r"}`}
+          className={`title-line h-px flex-1 from-line to-transparent ${right ? "title-line-right bg-gradient-to-l" : "bg-gradient-to-r"}`}
         />
       </div>
       {children}
@@ -134,6 +134,7 @@ export default function Home() {
       <Nav />
       <NetworkBackground />
       <CardSpotlight />
+      <BoxLights />
       <div
         aria-hidden
         className="scroll-progress fixed inset-x-0 top-0 z-[60] h-0.5 bg-gradient-to-r from-accent to-accent-2"
@@ -346,9 +347,7 @@ export default function Home() {
 
         {/* Experience */}
         <Section id="experience" index="03" title="Work Experience">
-          <div className="reveal">
-            <ExperienceTabs jobs={experience} />
-          </div>
+          <ExperienceFlow jobs={experience} />
         </Section>
 
         {/* Skills */}

@@ -20,6 +20,25 @@ export function CardSpotlight() {
   return null;
 }
 
+/**
+ * Turns on the light that circles each box (styled in globals.css) only while the box is on
+ * screen, so dozens of boxes don't animate at once. Renders nothing.
+ */
+export function BoxLights() {
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) target.toggleAttribute("data-lit", isIntersecting);
+    });
+    document.querySelectorAll<HTMLElement>(".card, .topic, .light-box").forEach((box, i) => {
+      // Start each light at a different point so neighbours don't move in step.
+      box.style.setProperty("--light-delay", `${-((i * 2.3) % 7)}s`);
+      observer.observe(box);
+    });
+    return () => observer.disconnect();
+  }, []);
+  return null;
+}
+
 /** Types out each phrase, pauses, deletes it, then moves to the next. */
 export function Typewriter({ phrases }: { phrases: string[] }) {
   const ref = useRef<HTMLSpanElement>(null);

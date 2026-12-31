@@ -24,6 +24,8 @@ export const metadata: Metadata = {
   applicationName: profile.name,
   authors: [{ name: profile.name, url: siteUrl }],
   alternates: { canonical: "/" },
+  // Proves site ownership to Google Search Console. Keep it, or verification is lost.
+  verification: { google: "nAwb6SU7rCvXhyE4N_3-bn-BTGgeqwXlhZBArKuhRgc" },
   // The preview image comes from app/opengraph-image.tsx.
   openGraph: {
     type: "profile",

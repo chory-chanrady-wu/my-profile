@@ -1,5 +1,8 @@
 // All portfolio content lives here. Edit this file to update the site.
 
+// Public address of the site, used for Google and link previews. Change it if you get your own domain.
+export const siteUrl = "https://chorychanrady.vercel.app";
+
 export const profile = {
   name: "CHORY Chanrady",
   role: "Senior Application Support Engineer",

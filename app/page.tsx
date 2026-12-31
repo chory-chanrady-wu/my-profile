@@ -19,8 +19,43 @@ import {
   languages,
   profile,
   projects,
+  siteUrl,
   skillGroups,
 } from "./data";
+
+// Structured data: tells Google this page is about a person.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: profile.name,
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${siteUrl}/#page`,
+      url: siteUrl,
+      name: `${profile.name} | ${profile.role}`,
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      mainEntity: {
+        "@type": "Person",
+        "@id": `${siteUrl}/#person`,
+        name: profile.name,
+        url: siteUrl,
+        image: `${siteUrl}/profile.jpg`,
+        description: profile.tagline,
+        jobTitle: profile.role,
+        worksFor: { "@type": "Organization", name: profile.company },
+        address: { "@type": "PostalAddress", addressLocality: "Phnom Penh", addressCountry: "KH" },
+        alumniOf: education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.school })),
+        knowsAbout: focusAreas.map((f) => f.title),
+        sameAs: [profile.github, profile.linkedin, `https://t.me/${profile.telegram}`].filter(Boolean),
+      },
+    },
+  ],
+};
 
 function Section({
   id,
@@ -92,6 +127,10 @@ export default function Home() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <Nav />
       <NetworkBackground />
       <CardSpotlight />

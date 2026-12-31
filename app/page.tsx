@@ -7,6 +7,7 @@ import { Icon } from "./components/icons";
 import { BoxLights, CardSpotlight, CountUp, Typewriter } from "./components/Effects";
 import { NetworkBackground } from "./components/NetworkBackground";
 import { TopicGrid } from "./components/TopicGrid";
+import { Welcome } from "./components/Welcome";
 import {
   about,
   certifications,
@@ -135,6 +136,7 @@ export default function Home() {
       <NetworkBackground />
       <CardSpotlight />
       <BoxLights />
+      <Welcome />
       <div
         aria-hidden
         className="scroll-progress fixed inset-x-0 top-0 z-[60] h-0.5 bg-gradient-to-r from-accent to-accent-2"
@@ -315,9 +317,13 @@ export default function Home() {
             {education.map((e) => (
               <div key={e.degree} className="card card-hover reveal p-6">
                 <div className="flex items-start justify-between gap-4">
-                  <span className="icon-pop grid size-11 shrink-0 place-items-center rounded-xl bg-accent-2/10 text-accent-2">
-                    <Icon.cap />
-                  </span>
+                  <Image
+                    src={`/schools/${e.logo}.png`}
+                    alt=""
+                    width={56}
+                    height={56}
+                    className="icon-pop size-14 shrink-0 rounded-xl border border-white/15 bg-white"
+                  />
                   <StatusBadge status={e.status} />
                 </div>
                 <h3 className="mt-5 text-lg font-semibold">{e.degree}</h3>
@@ -335,11 +341,20 @@ export default function Home() {
             {courses.map((c) => (
               <div key={c.school} className="card card-hover reveal p-5">
                 <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="text-xs tracking-wide text-muted uppercase">Development Course</p>
-                    <h4 className="mt-1 font-semibold">{c.name}</h4>
-                    <p className="text-sm text-accent">{c.school}</p>
-                    <p className="mt-2 font-mono text-xs text-muted">{c.period}</p>
+                  <div className="flex min-w-0 gap-3 sm:gap-4">
+                    <Image
+                      src={`/schools/${c.logo}.png`}
+                      alt=""
+                      width={56}
+                      height={56}
+                      className="size-14 shrink-0 rounded-xl border border-white/15 bg-white"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-xs tracking-wide text-muted uppercase">Development Course</p>
+                      <h4 className="mt-1 font-semibold">{c.name}</h4>
+                      <p className="text-sm text-accent">{c.school}</p>
+                      <p className="mt-2 font-mono text-xs text-muted">{c.period}</p>
+                    </div>
                   </div>
                   <StatusBadge status={c.status} />
                 </div>

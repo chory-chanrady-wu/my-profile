@@ -561,3 +561,35 @@ body {
   from { transform: rotate(-10deg); }
   to { transform: rotate(14deg); }
 }
+
+/* Welcome popup: the page behind it dims and stops scrolling; the box pops in and fades out */
+html:has(.welcome[open]) {
+  overflow: hidden;
+}
+.welcome::backdrop {
+  background: rgb(3 5 10 / 0.75);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .welcome,
+  .welcome::backdrop {
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1), display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+  }
+  .welcome {
+    transform: translateY(20px) scale(0.94);
+  }
+  .welcome[open],
+  .welcome[open]::backdrop {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .welcome[open],
+    .welcome[open]::backdrop {
+      opacity: 0;
+    }
+    .welcome[open] {
+      transform: translateY(20px) scale(0.94);
+    }
+  }
+}

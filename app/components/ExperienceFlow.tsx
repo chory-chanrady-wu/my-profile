@@ -1,5 +1,5 @@
+import Image from "next/image";
 import type { Job } from "../data";
-import { Icon } from "./icons";
 import { LiveCounter } from "./Duration";
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -65,15 +65,18 @@ function Connector({ toRight }: { toRight: boolean }) {
 }
 
 function JobCard({ job }: { job: Job }) {
-  const JobIcon = Icon[job.icon];
   const duration = job.end && pastDuration(job.start, job.end);
   return (
     <article className={`card p-5 sm:p-6 ${job.end ? "" : "!border-accent/70"}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 gap-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-accent/40 bg-bg/80 text-accent">
-            <JobIcon />
-          </span>
+          <Image
+            src={`/companies/${job.logo}.png`}
+            alt=""
+            width={56}
+            height={56}
+            className="size-14 shrink-0 rounded-xl border border-white/15 bg-white"
+          />
           <div className="min-w-0">
             <h3 className="text-lg leading-snug font-semibold">{job.role}</h3>
             <p className="mt-0.5 text-sm text-accent">{job.company}</p>

@@ -18,6 +18,13 @@ export const profile = {
   linkedin: "",
 };
 
+// Greeting popup shown when someone first opens the site.
+export const welcome = {
+  khmer: "សូមស្វាគមន៍",
+  title: "Welcome to my portfolio!",
+  text: "Thanks for stopping by. Take a look around, and feel free to say hello.",
+};
+
 // Rotating phrases typed out under your name in the hero.
 export const heroPhrases = [
   "Senior Application Support Engineer",
@@ -83,10 +90,12 @@ export const focusAreas: FocusArea[] = [
   },
 ];
 
+// logo (education and courses): file name in public/schools, without .png
 export const education = [
   {
     degree: "Master's Degree in Computer Science and Technology",
     school: "Western University",
+    logo: "western",
     major: "Computer Science and Technology",
     period: "Aug 2024 – Oct 2026",
     status: "Completed",
@@ -94,6 +103,7 @@ export const education = [
   {
     degree: "Bachelor in Computer Science",
     school: "Royal University of Phnom Penh",
+    logo: "rupp-seal",
     major: "Information Technology",
     period: "Apr 2020 – Apr 2024",
     status: "Completed",
@@ -110,6 +120,7 @@ export const courses = [
   {
     name: "Full Stack Web Development",
     school: "សាលាអាយធី · Sala IT",
+    logo: "salait",
     period: "08 Oct 2025 – 24 Apr 2026",
     status: "Completed",
     topics: [
@@ -130,6 +141,7 @@ export const courses = [
   {
     name: "Full-Stack Development",
     school: "ADITI Academy",
+    logo: "aditi",
     period: "06 Dec 2025 – 21 Mar 2026",
     status: "Completed",
     topics: [
@@ -170,7 +182,7 @@ export const certifications = [
 
 export type Job = {
   company: string;
-  icon: IconName; // shown in the job card
+  logo: string; // file name in public/companies, shown in the job card
   role: string;
   period: string;
   // "YYYY-MM-DD" or "YYYY-MM" (a year alone shows no duration). No end = current job, counted live.
@@ -183,7 +195,7 @@ export type Job = {
 export const experience: Job[] = [
   {
     company: "Wing Bank (Cambodia) Plc",
-    icon: "radar",
+    logo: "wing",
     role: "Senior Application Support Engineer",
     period: "Jul 2026 – Present",
     start: "2026-07-06",
@@ -201,7 +213,7 @@ export const experience: Job[] = [
   },
   {
     company: "Advanced Bank of Asia Limited",
-    icon: "layers",
+    logo: "aba",
     role: "IT Asset Management QA Supervisor",
     period: "Jan 2023 – Jun 2026",
     start: "2023-01",
@@ -222,7 +234,7 @@ export const experience: Job[] = [
   },
   {
     company: "Woori Bank Cambodia",
-    icon: "users",
+    logo: "woori",
     role: "IT Service Desk",
     period: "Jul 2022 – Jan 2023",
     start: "2022-07",
@@ -239,7 +251,7 @@ export const experience: Job[] = [
   },
   {
     company: "Lucky Private Limited Co Ltd",
-    icon: "cart",
+    logo: "lucky",
     role: "Confidential Admin",
     period: "Jun 2021 – Jun 2022",
     start: "2021-06",
